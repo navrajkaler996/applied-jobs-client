@@ -1,44 +1,27 @@
 import { useState } from "react";
-import {
-  Briefcase,
-  Target,
-  TrendingUp,
-  Chrome,
-  CheckCircle,
-  ArrowRight,
-  Menu,
-  X,
-  BarChart3,
-  Bell,
-  Lock,
-} from "lucide-react";
 import SignUpModal from "../components/SignUpModal";
 import LoginModal from "../components/LoginModal";
 
 const features = [
   {
-    icon: <Briefcase className="w-10 h-10" />,
     title: "Track Every Application",
     description:
       "Never lose track of where you've applied. Keep all your job applications organized in one place.",
     gradient: "from-emerald-500 to-teal-500",
   },
   {
-    icon: <Chrome className="w-10 h-10" />,
     title: "Chrome Extension",
     description:
       "Save jobs directly from LinkedIn with one click. No manual data entry needed.",
     gradient: "from-violet-500 to-purple-500",
   },
   {
-    icon: <BarChart3 className="w-10 h-10" />,
     title: "Analytics Dashboard",
     description:
       "Get insights into your job search with beautiful charts and detailed statistics.",
     gradient: "from-amber-500 to-orange-500",
   },
   {
-    icon: <Bell className="w-10 h-10" />,
     title: "Smart Reminders",
     description:
       "Never miss a follow-up. Get notified about pending applications and deadlines.",
@@ -53,13 +36,12 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-teal-50">
+      {/* navbar */}
       <nav className="fixed w-full bg-white/80 backdrop-blur-md shadow-sm z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-teal-600 rounded-lg flex items-center justify-center">
-                <Briefcase className="w-6 h-6 text-white" />
-              </div>
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-teal-600 rounded-lg" />
               <span className="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
                 AppliedJobs
               </span>
@@ -90,42 +72,28 @@ export default function Landing() {
             </div>
 
             <button
-              className="md:hidden"
+              className="md:hidden text-sm font-medium"
               onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              {isMenuOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6" />
-              )}
+              {isMenuOpen ? "Close" : "Menu"}
             </button>
           </div>
         </div>
 
-        {/* Mobile menu */}
         {isMenuOpen && (
           <div className="md:hidden bg-white border-t">
             <div className="px-4 py-4 space-y-3">
-              <a
-                href="#features"
-                className="block text-gray-700 hover:text-emerald-600">
+              <a href="#features" className="block text-gray-700">
                 Features
               </a>
-              <a
-                href="#how-it-works"
-                className="block text-gray-700 hover:text-emerald-600">
+              <a href="#how-it-works" className="block text-gray-700">
                 How it Works
-              </a>
-              <a
-                href="#pricing"
-                className="block text-gray-700 hover:text-emerald-600">
-                Pricing
               </a>
               <button
                 onClick={() => {
                   setShowLogin(true);
                   setIsMenuOpen(false);
                 }}
-                className="block w-full text-left text-gray-700 hover:text-emerald-600">
+                className="block w-full text-left text-gray-700">
                 Login
               </button>
               <button
@@ -142,35 +110,29 @@ export default function Landing() {
       </nav>
 
       <section className="pt-32 pb-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center">
-            <div className="inline-flex items-center space-x-2 bg-emerald-100 text-emerald-700 px-4 py-2 rounded-full mb-6">
-              <CheckCircle className="w-4 h-4" />
-              <span className="text-sm font-medium">
-                Now with Chrome Extension Support
-              </span>
-            </div>
-
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent leading-tight">
-              Track Your Job Hunt
-              <br />
-              Like a Pro
-            </h1>
-
-            <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-              Stop losing track of your applications. Organize, monitor, and
-              succeed in your job search with our powerful tracking platform.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-              <button
-                onClick={() => setShowSignup(true)}
-                className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transition-all transform hover:scale-105 flex items-center space-x-2">
-                <span>Start tracking for free</span>
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            </div>
+        <div className="max-w-7xl mx-auto text-center">
+          <div className="inline-flex bg-emerald-100 text-emerald-700 px-4 py-2 rounded-full mb-6">
+            <span className="text-sm font-medium">
+              Now with Chrome Extension Support
+            </span>
           </div>
+
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent">
+            Track Your Job Hunt
+            <br />
+            Like a Pro
+          </h1>
+
+          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            Stop losing track of your applications. Organize, monitor, and
+            succeed in your job search with our powerful tracking platform.
+          </p>
+
+          <button
+            onClick={() => setShowSignup(true)}
+            className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transition-all transform hover:scale-105">
+            Start tracking for free
+          </button>
         </div>
       </section>
 
@@ -178,9 +140,8 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Everything You Need to
+              Everything You Need to{" "}
               <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                {" "}
                 Succeed
               </span>
             </h2>
@@ -193,29 +154,14 @@ export default function Landing() {
             {features.map((feature, index) => (
               <div
                 key={index}
-                className="group relative bg-white rounded-3xl p-8 transition-all duration-300 transform hover:-translate-y-2 border-2 border-gray-200 hover:border-gray-300 overflow-hidden">
-                {/* Gradient background on hover */}
+                className="relative bg-white rounded-3xl p-8 border-2 border-gray-200 hover:border-gray-300 transition-all">
                 <div
-                  className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
-
-                {/* Icon with gradient background */}
-                <div className="relative">
-                  <div
-                    className={`w-16 h-16 bg-gradient-to-br ${feature.gradient} rounded-2xl flex items-center justify-center text-white mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
-                    {feature.icon}
-                  </div>
-
-                  <h3 className="text-xl font-bold mb-3 text-gray-900">
-                    {feature.title}
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    {feature.description}
-                  </p>
-
-                  {/* Decorative element */}
-                  <div
-                    className={`absolute -bottom-2 -right-2 w-24 h-24 bg-gradient-to-br ${feature.gradient} rounded-full opacity-0 group-hover:opacity-10 blur-2xl transition-opacity duration-300`}></div>
-                </div>
+                  className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-5 rounded-3xl`}
+                />
+                <h3 className="text-xl font-bold mb-3 text-gray-900 relative">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-600 relative">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -226,9 +172,8 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Simple, Fast,
+              Simple, Fast{" "}
               <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                {" "}
                 Effective
               </span>
             </h2>
@@ -236,38 +181,18 @@ export default function Landing() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                step: "01",
-                title: "Sign Up",
-                desc: "Create your free account in seconds",
-              },
-              {
-                step: "02",
-                title: "Install Extension",
-                desc: "Add our Chrome extension to LinkedIn",
-              },
-              {
-                step: "03",
-                title: "Track & Succeed",
-                desc: "Save jobs and monitor your progress",
-              },
-            ].map((item, index) => (
-              <div key={index} className="relative">
-                <div className="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-xl transition-shadow">
+            {["Sign Up", "Install Extension", "Track & Succeed"].map(
+              (title, index) => (
+                <div
+                  key={index}
+                  className="bg-white p-8 rounded-2xl shadow-lg text-center">
                   <div className="text-6xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent mb-4">
-                    {item.step}
+                    0{index + 1}
                   </div>
-                  <h3 className="text-2xl font-semibold mb-2">{item.title}</h3>
-                  <p className="text-gray-600">{item.desc}</p>
+                  <h3 className="text-2xl font-semibold mb-2">{title}</h3>
                 </div>
-                {index < 2 && (
-                  <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
-                    <ArrowRight className="w-8 h-8 text-emerald-600" />
-                  </div>
-                )}
-              </div>
-            ))}
+              )
+            )}
           </div>
         </div>
       </section>
@@ -278,8 +203,7 @@ export default function Landing() {
             Ready to Take Control of Your Job Search?
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            Join thousands of job seekers who are already tracking their way to
-            success
+            Join thousands of job seekers already tracking their success
           </p>
           <button
             onClick={() => setShowSignup(true)}
@@ -289,16 +213,11 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300 py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="flex items-center justify-center space-x-2 mb-4">
-            <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-teal-600 rounded-lg flex items-center justify-center">
-              <Briefcase className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-2xl font-bold text-white">AppliedJobs</span>
-          </div>
-          <p className="text-gray-400 mb-4">
+      {/* footer */}
+      <footer className="bg-gray-900 text-gray-300 py-12 px-4">
+        <div className="text-center">
+          <div className="w-10 h-10 mx-auto mb-4 bg-gradient-to-br from-emerald-600 to-teal-600 rounded-lg" />
+          <p className="text-gray-400 mb-2">
             Track your job applications, land your dream job
           </p>
           <p className="text-sm text-gray-500">
@@ -307,7 +226,6 @@ export default function Landing() {
         </div>
       </footer>
 
-      {/* Login Modal */}
       {showLogin && (
         <LoginModal
           isOpen={showLogin}
@@ -319,7 +237,6 @@ export default function Landing() {
         />
       )}
 
-      {/* Signup Modal */}
       {showSignup && (
         <SignUpModal
           isOpen={showSignup}
