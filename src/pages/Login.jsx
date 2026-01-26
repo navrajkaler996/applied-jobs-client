@@ -27,15 +27,33 @@ export default function Login() {
     setLoading(true);
 
     try {
-      //API function
       const data = await login({
         email: formData.email,
         password: formData.password,
       });
 
-      console.log("------", data);
-
       localStorage.setItem("authToken", data.token);
+
+      //Saving in chrome extension as well
+      const EXTENSION_ID = "indnnhpemdocabfcnhafnkgfebgimclg";
+
+      if (window.chrome && chrome.runtime && chrome.runtime.sendMessage) {
+        chrome.runtime.sendMessage(
+          EXTENSION_ID,
+          {
+            action: "saveToken",
+            token: data.token,
+          },
+          (response) => {
+            if (chrome.runtime.lastError) {
+              console.warn("Extension not found or not responding.");
+            } else {
+              console.log("Token synced to extension successfully.");
+            }
+          }
+        );
+      }
+
       window.location.href = "/dashboard";
     } catch (err) {
       setError(err.message || "Invalid email or password");
