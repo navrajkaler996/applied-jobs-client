@@ -1,6 +1,5 @@
 import { useState } from "react";
-import SignUpModal from "../components/SignUpModal";
-import LoginModal from "../components/LoginModal";
+import { useNavigate } from "react-router-dom";
 
 const features = [
   {
@@ -30,6 +29,8 @@ const features = [
 ];
 
 export default function Landing() {
+  const navigate = useNavigate();
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
@@ -60,12 +61,12 @@ export default function Landing() {
               </a>
 
               <button
-                onClick={() => setShowLogin(true)}
+                onClick={() => navigate("/login")}
                 className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
                 Login
               </button>
               <button
-                onClick={() => setShowSignup(true)}
+                onClick={() => navigate("/signup")}
                 className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all transform hover:scale-105">
                 Sign Up Free
               </button>
@@ -129,7 +130,7 @@ export default function Landing() {
           </p>
 
           <button
-            onClick={() => setShowSignup(true)}
+            onClick={() => navigate("/signup")}
             className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transition-all transform hover:scale-105">
             Start tracking for free
           </button>
@@ -185,7 +186,7 @@ export default function Landing() {
               (title, index) => (
                 <div
                   key={index}
-                  className="bg-white p-8 rounded-2xl shadow-lg text-center">
+                  className="bg-white p-8 rounded-2xl border border-1 text-center">
                   <div className="text-6xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent mb-4">
                     0{index + 1}
                   </div>
@@ -206,7 +207,7 @@ export default function Landing() {
             Join thousands of job seekers already tracking their success
           </p>
           <button
-            onClick={() => setShowSignup(true)}
+            onClick={() => navigate("/signup")}
             className="bg-white text-emerald-600 px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transition-all transform hover:scale-105">
             Get Started for Free
           </button>
@@ -225,28 +226,6 @@ export default function Landing() {
           </p>
         </div>
       </footer>
-
-      {showLogin && (
-        <LoginModal
-          isOpen={showLogin}
-          onClose={() => setShowLogin(false)}
-          onSwitchToSignup={() => {
-            setShowLogin(false);
-            setShowSignup(true);
-          }}
-        />
-      )}
-
-      {showSignup && (
-        <SignUpModal
-          isOpen={showSignup}
-          onClose={() => setShowSignup(false)}
-          onSwitchToLogin={() => {
-            setShowSignup(false);
-            setShowLogin(true);
-          }}
-        />
-      )}
     </div>
   );
 }
