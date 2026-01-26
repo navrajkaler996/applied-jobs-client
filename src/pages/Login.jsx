@@ -36,7 +36,7 @@ export default function Login() {
       console.log("------", data);
 
       localStorage.setItem("authToken", data.token);
-      navigate("/dashboard");
+      window.location.href = "/dashboard";
     } catch (err) {
       setError(err.message || "Invalid email or password");
     } finally {

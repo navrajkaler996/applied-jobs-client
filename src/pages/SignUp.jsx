@@ -53,7 +53,7 @@ export default function Signup() {
       });
 
       localStorage.setItem("authToken", data.token);
-      navigate("/dashboard");
+      window.location.href = "/dashboard";
     } catch (err) {
       setError(err.message || "Failed to create account");
     } finally {
